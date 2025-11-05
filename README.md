@@ -25,7 +25,7 @@ This repository demonstrates a complete AWS ECS (Fargate) deployment with two co
 │   ├── main.tf            # Provider and data sources
 │   ├── variables.tf       # Input variables
 │   ├── outputs.tf         # Output values
-│   ├── vpc.tf             # VPC, subnets, NAT gateways
+│   ├── vpc.tf             # VPC, subnets (no NAT gateways for cost savings)
 │   ├── security_groups.tf # Security groups
 │   ├── ecs.tf             # ECS cluster, services, tasks
 │   └── load_balancer.tf   # ALB, target groups, listeners
@@ -161,8 +161,8 @@ docker run -p 8080:80 web-service
 ### VPC Configuration
 - **CIDR**: 10.0.0.0/16
 - **Public Subnets**: 10.0.1.0/24, 10.0.2.0/24
-- **Private Subnets**: 10.0.10.0/24, 10.0.11.0/24
-- **NAT Gateways**: One per AZ for private subnet internet access
+- **Private Subnets**: 10.0.10.0/24, 10.0.11.0/24 (for future expansion)
+- **ECS Tasks**: Deployed in public subnets (no NAT gateways for cost savings)
 
 ### ECS Configuration
 - **Launch Type**: Fargate
@@ -204,12 +204,12 @@ Or delete the CloudFormation stack if you used AWS console deployment.
 ### Costs
 
 This setup uses:
-- 2 NAT Gateways (~$64/month)
 - 1 Application Load Balancer (~$22/month)
-- 2 Fargate tasks (minimal cost for testing)
-- ECR storage (minimal for small images)
+- 2 Fargate tasks (~$15/month for minimal configuration)
+- ECR storage (~$1/month for small images)
 
-Estimated monthly cost: ~$90-100 USD for continuous operation.
+Estimated monthly cost: ~$38 USD for continuous operation.
+**Cost Savings**: Removed NAT Gateways saves ~$64/month compared to typical setups.
 
 ## Contributing
 
