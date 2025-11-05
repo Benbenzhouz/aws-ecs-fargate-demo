@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS ECS Fargate Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #232f3e;
+            text-align: center;
+        }
+        .status {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .links a {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .links a:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 AWS ECS Fargate Demo</h1>
+        <div class="status">
+            ✅ Web service is running successfully!
+        </div>
+        <p>This is a demonstration of AWS ECS Fargate deployment with:</p>
+        <ul>
+            <li>Java 17 Spring Boot API service</li>
+            <li>Nginx static web service</li>
+            <li>Application Load Balancer with path-based routing</li>
+            <li>Infrastructure as Code with Terraform</li>
+            <li>CI/CD with GitHub Actions</li>
+        </ul>
+        <div class="links">
+            <a href="/health">API Health Check</a>
+            <a href="https://github.com" target="_blank">View Source</a>
+        </div>
+    </div>
+</body>
+</html>
